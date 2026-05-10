@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Mother's Day Amma ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffb6d9, #ffd6e8);
+    font-family: monospace;
+}
+
+/* glowing title */
+.glow {
+    position: absolute;
+    top: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    color: white;
+    text-shadow: 0 0 10px pink, 0 0 20px red, 0 0 30px hotpink;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.1); opacity: 1; }
+}
+
+/* card */
+.card {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 0 20px pink;
+}
+
+/* photo */
+img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid pink;
+    object-fit: cover;
+}
+
+/* typing text */
+#text {
+    margin-top: 10px;
+    font-size: 16px;
+    white-space: pre-line;
+    text-align: left;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10%); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- glowing title -->
+<div class="glow">I LOVE YOU AMMA ❤️</div>
+
+<!-- music (optional autoplay) -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+    <!-- CHANGE THIS to your real file name -->
+    <img src="mom.jpg.jpeg" alt="Amma">
+
+    <h2>Happy Mother's Day Amma ❤️</h2>
+
+    <div id="text"></div>
+
+</div>
+
+<script>
+
+// ✨ typing animation
+let msg = `
+“While life is hard, I always get your love, support, and care. I’m so lucky to have you as my mother. I wish in every life I get you as my mother. You are the best mother in this entire world, and I will always love you!”
+   
+
+"I love you forever Amma ❤️"
+`;
+
+let i = 0;
+
+function type() {
+    if (i < msg.length) {
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+type();
+
+
+// ❤️ falling hearts
+function createHeart() {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "❤️";
+
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => {
+        h.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+
+// 🎆 fireworks
+function firework() {
+    for (let i = 0; i < 15; i++) {
+        let s = document.createElement("div");
+        s.style.position = "absolute";
+        s.style.width = "6px";
+        s.style.height = "6px";
+        s.style.background = "white";
+        s.style.borderRadius = "50%";
+        s.style.left = window.innerWidth / 2 + "px";
+        s.style.top = window.innerHeight / 2 + "px";
+
+        document.body.appendChild(s);
+
+        let angle = Math.random() * 2 * Math.PI;
+        let speed = Math.random() * 200;
+
+        let x = Math.cos(angle) * speed;
+        let y = Math.sin(angle) * speed;
+
+        s.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+        ], {
+            duration: 1500
+        });
+
+        setTimeout(() => s.remove(), 1500);
+    }
+}
+
+setInterval(firework, 2000);
+
+</script>
+
+</body>
+</html>
